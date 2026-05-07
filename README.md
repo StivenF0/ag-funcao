@@ -54,8 +54,3 @@ Ao final da execução, o terminal exibirá as coordenadas `(x, y)` que maximiza
 - `ag/mutacao.py`: Operador de mutação bit-a-bit.
 - `ag/algoritmo.py`: Orquestração do laço principal do AG.
 - `main.py`: Ponto de entrada e visualização de resultados.
-
----
-**Curso:** Ciência da Computação - UFERSA  
-**Disciplina:** Inteligência Artificial  
-**Professor:** Danniel Cavalcante Lopes
