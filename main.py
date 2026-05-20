@@ -12,14 +12,12 @@ def main():
     # Parâmetros do Algoritmo Genético
     tamanho_populacao = 100
     geracoes = 500
-    taxa_crossover = 0.8
     taxa_mutacao = 0.01
     k_torneio = 3
 
     print("\nExecutando AG com os parâmetros:")
     print(f" - tamanho_populacao: {tamanho_populacao}")
     print(f" - geracoes: {geracoes}")
-    print(f" - taxa_crossover: {taxa_crossover}")
     print(f" - taxa_mutacao: {taxa_mutacao}")
     print(f" - k_torneio: {k_torneio}")
 
@@ -27,7 +25,6 @@ def main():
     resultado = executar_ag(
         tamanho_populacao=tamanho_populacao,
         geracoes=geracoes,
-        taxa_crossover=taxa_crossover,
         taxa_mutacao=taxa_mutacao,
         k_torneio=k_torneio,
     )

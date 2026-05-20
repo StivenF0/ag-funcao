@@ -11,7 +11,6 @@ from ag.selecao import selecao_torneio
 def executar_ag(
     tamanho_populacao: int = 100,
     geracoes: int = 500,
-    taxa_crossover: float = 0.8,
     taxa_mutacao: float = 0.01,
     k_torneio: int = 3,
 ) -> Dict[str, Any]:
@@ -19,7 +18,7 @@ def executar_ag(
     Executa o laço principal do Algoritmo Genético.
     Implementa elitismo (preservação do melhor indivíduo).
     """
-    # 1. Inicialização
+    ## Inicialização
     populacao = inicializar_populacao(tamanho_populacao)
     historico_melhor_fitness: List[float] = []
 
@@ -27,10 +26,10 @@ def executar_ag(
     melhor_fitness_global = float("-inf")
 
     for _ in range(geracoes):
-        # 2. Avaliação de Aptidão
+        ## Avaliação de Aptidão
         fitness_scores = [calcular_fitness(ind) for ind in populacao]
 
-        # Encontrar o melhor da geração atual para elitismo
+        # Encontrar o melhor da geração atual
         melhor_geracao_idx = fitness_scores.index(max(fitness_scores))
         melhor_geracao = populacao[melhor_geracao_idx]
         melhor_fitness_geracao = fitness_scores[melhor_geracao_idx]
@@ -42,7 +41,7 @@ def executar_ag(
 
         historico_melhor_fitness.append(melhor_fitness_global)
 
-        # 3. Criação da Nova Geração
+        ## Criação da Nova Geração
         nova_populacao = []
 
         # Aplicar Elitismo: o melhor da geração anterior entra direto na nova
@@ -55,13 +54,13 @@ def executar_ag(
             pai2 = selecao_torneio(populacao, fitness_scores, k=k_torneio)
 
             # Crossover
-            filho1, filho2 = crossover_ponto_unico(pai1, pai2, taxa_crossover)
+            filho1, filho2 = crossover_ponto_unico(pai1, pai2)
 
             # Mutação
             filho1 = mutacao_bit_a_bit(filho1, taxa_mutacao)
             filho2 = mutacao_bit_a_bit(filho2, taxa_mutacao)
 
-            # Adicionar à nova população (respeitando o limite de tamanho)
+            # Adicionar à nova população
             nova_populacao.append(filho1)
             if len(nova_populacao) < tamanho_populacao:
                 nova_populacao.append(filho2)

@@ -13,11 +13,10 @@ def calcular_fitness(cromossomo):
 
     # f(x, y) = |e^(-x) - y^2 + 1| + 10^-4
     try:
-        # math.exp pode lançar OverflowError para valores muito grandes de -x (x muito negativo)
-        # O intervalo é [-10, 10], então e^10 é ~22026, o que é seguro.
+        # math.exp pode lançar OverflowError para valores muito grandes
         valor = math.fabs(math.exp(-x) - (y**2) + 1) + 1e-4
     except OverflowError:
-        # Fallback para valores extremos, embora não deva ocorrer no intervalo [-10, 10]
+        # Fallback para valores extremos
         valor = float("inf")
 
     return valor

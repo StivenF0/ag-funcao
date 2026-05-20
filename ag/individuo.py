@@ -7,15 +7,10 @@ INTERVALO_MAX = 10
 
 
 def gerar_cromossomo():
-    """
-    Gera um cromossomo aleatório de 24 bits (12 para x, 12 para y).
-    Retorna uma string de '0's e '1's.
-    """
     return "".join(random.choice("01") for _ in range(2 * BITS_POR_VARIAVEL))
 
 
 def bin_para_decimal(bin_str):
-    """Converte uma string binária em um inteiro."""
     return int(bin_str, 2)
 
 
@@ -34,9 +29,6 @@ def decodificar_valor(bin_segmento):
 
 
 def decodificar_individuo(cromossomo):
-    """
-    Decodifica o cromossomo de 24 bits em um par (x, y).
-    """
     segmento_x = cromossomo[:BITS_POR_VARIAVEL]
     segmento_y = cromossomo[BITS_POR_VARIAVEL:]
 
